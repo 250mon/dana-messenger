@@ -14,14 +14,14 @@ Single **monorepo**. Shared contracts live in `/proto` or `/contracts` (schema-f
 
 | Layer | Technology |
 |---|---|
-| Frontend | Next.js (TypeScript) |
+| Frontend | Next.js 16 (TypeScript) |
 | Core API | TypeScript — NestJS |
 | Realtime Gateway | Go |
-| Database | PostgreSQL (source of truth) |
-| Cache / ephemeral state | Redis |
-| Message bus | NATS JetStream |
+| Database | PostgreSQL 18 (source of truth) |
+| Cache / ephemeral state | Redis 8 |
+| Message bus | NATS JetStream 2.12 |
 | Object storage | S3-compatible / Azure Blob / GCS / MinIO |
-| Observability | OpenTelemetry + collector |
+| Observability | OpenTelemetry Collector 0.147.x + backend |
 | Auth | OIDC (preferred) / SAML enterprise SSO |
 | Desktop (future) | Tauri 2 (Windows, reuses the web frontend) |
 
@@ -29,9 +29,9 @@ Single **monorepo**. Shared contracts live in `/proto` or `/contracts` (schema-f
 
 | Concern | Tool |
 |---|---|
-| JS/TS package manager | pnpm workspaces |
+| JS/TS package manager | pnpm workspaces (v10 line) |
 | JS/TS task runner | Turborepo (reconsider Nx if governance needs grow) |
-| Go | Native Go tooling; optional `go.work` for multi-module layout |
+| Go | Native Go tooling on Go 1.26; optional `go.work` for multi-module layout |
 | CI/CD | Changed-path / affected-project pipelines; separate service images and deployments; integration test stage spanning web + API + gateway |
 
 ## Architecture

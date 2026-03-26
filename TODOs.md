@@ -4,7 +4,7 @@
 
 - [x] TypeScript API framework — **NestJS**
 - [x] Contract format — **Protobuf** for internal RPC + async events + bot orchestration events; **JSON Schema** for browser/API validation, admin/config payloads, plain JSON endpoints
-- [ ] Monorepo layout — confirm top-level package structure (`apps/`, `services/`, `packages/`)
+- [x] Monorepo layout — use `apps/` (web, API), `services/` (gateway and other standalone services), `packages/` (shared TS libraries), plus `proto/` and `contracts/` for schema-first shared contracts
 - [x] Local dev orchestration — **Docker Compose**
 - [ ] Object storage provider for dev/staging
 
@@ -28,6 +28,8 @@
 - [ ] Choose and set up codegen toolchain (protoc / json-schema-to-ts / etc.)
 - [ ] Define core event envelope schema (event type, producer, trace ID, timestamp)
 - [ ] Define NATS subject naming convention
+- [ ] Define message send / delivery / read / presence event schemas
+- [ ] Define WebSocket client-server event contracts for gateway fan-out and acks
 - [ ] Generate TS types and Go structs from contracts
 - [ ] Wire codegen into Turborepo pipeline
 
@@ -41,6 +43,9 @@
 - [ ] Messaging schema: `message`, `message_delivery`, `message_read`
 - [ ] Attachments schema: `attachment` (with `scan_status`, `preview_status`)
 - [ ] Audit schema: `audit_event`, `notification_preference`
+- [ ] Conversation-level read cursor model (`last_read_sequence_no`)
+- [ ] Idempotency constraint for `(conversation_id, sender, client_message_id)`
+- [ ] Monotonic per-conversation `sequence_no` allocation strategy and uniqueness constraint
 - [ ] Indexes for conversation access patterns
 - [ ] Seed script for local dev
 
@@ -62,8 +67,10 @@
 - [ ] Conversation CRUD (direct, group)
 - [ ] Conversation membership management
 - [ ] Message send (validate, write to PG, assign `sequence_no`, emit to NATS)
+- [ ] Idempotent message send handling keyed by `client_message_id`
 - [ ] Message history (paginated, per-conversation)
 - [ ] Delivery ack endpoint
+- [ ] Read cursor update endpoint / mark-as-read flow
 - [ ] Unread count queries
 - [ ] File metadata endpoints (upload permission, download)
 - [ ] Per-operation authorization middleware (never trust client membership state)
@@ -79,6 +86,8 @@
 - [ ] NATS JetStream consumer — fan-out to connected clients
 - [ ] Delivery ack path back to Core API
 - [ ] Heartbeat / ping-pong
+- [ ] Reconnect replay from last seen `sequence_no`
+- [ ] Session resumption support after transient disconnects
 - [ ] Graceful shutdown + drain
 - [ ] OpenTelemetry instrumentation
 
@@ -93,6 +102,7 @@
 - [ ] Message send (generate UUIDv7 `client_message_id`, optimistic UI)
 - [ ] WebSocket client (connect to gateway, handle fan-out events)
 - [ ] Deduplication on `client_message_id`
+- [ ] Read cursor / mark-as-read behavior
 - [ ] Unread badge / counts
 - [ ] File upload UI
 - [ ] Browser notifications
@@ -112,6 +122,7 @@
 
 - [ ] Browser push (Web Push API)
 - [ ] Desktop notifications
+- [ ] Email fallback notifications
 - [ ] DND / preference model
 
 ---
@@ -140,6 +151,7 @@
 - [ ] Replies / quotes
 - [ ] Presence indicators (Redis-backed)
 - [ ] Typing indicators (ephemeral, Redis-backed)
+- [ ] Local offline cache / reconnect recovery for recent conversations
 - [ ] Full-text search
 - [ ] Retention policies
 - [ ] Mentions (`@user`)
@@ -153,4 +165,5 @@
 - [ ] LLM integration + safety policy enforcement
 - [ ] Compliance exports / legal hold
 - [ ] DLP
+- [ ] Search index service / dedicated indexing pipeline (if PostgreSQL FTS is no longer sufficient)
 - [ ] Mobile apps

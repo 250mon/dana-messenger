@@ -770,7 +770,7 @@ That minimizes duplicated frontend engineering.
   - **Go** if you prioritize lean high-concurrency services for the realtime plane
 
 - **Realtime gateway**: Go or Node Fastify/ws stack
-- **DB**: PostgreSQL 17/18 line
+- **DB**: PostgreSQL 18 line
 - **Cache/ephemeral**: Redis 8 line
 - **Bus**: NATS JetStream
 - **Object storage**: S3-compatible
